@@ -19,6 +19,7 @@
     ../features/server/smrq-net.nix
     ../features/server/vaultwarden.nix
     ../features/server/vscode-server.nix
+    ../features/server/yamtrack.nix
     
     ../features/restic.nix
     ../features/sops.nix
