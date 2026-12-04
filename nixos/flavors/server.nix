@@ -16,6 +16,7 @@
     ../features/server/multi-scrobbler.nix
     ../features/server/openssh.nix
     ../features/server/reverse-proxy.nix
+    ../features/server/smrq-net.nix
     ../features/server/vaultwarden.nix
     ../features/server/vscode-server.nix
     

@@ -1,11 +1,9 @@
 {
   config,
+  lib,
   ...
-}: {
-  imports = [
-    ../sops.nix
-  ];
-
+}:
+{
   networking.firewall.allowedTCPPorts = [
     80
     443
@@ -14,47 +12,18 @@
   services = {
     caddy = {
       enable = true;
-      virtualHosts = {
-        "bitwarden.smrq.net" = {
-          extraConfig = ''
+      virtualHosts = builtins.listToAttrs (
+        map (entry: {
+          name = "${entry.subdomain}.smrq.net";
+          value.extraConfig = ''
             encode zstd gzip
-            reverse_proxy http://localhost:8222 {
+            reverse_proxy http://localhost:${toString entry.port} {
               header_up X-Real-IP {remote_host}
             }
             tls internal
           '';
-        };
-        "budget.smrq.net" = {
-          extraConfig = ''
-            reverse_proxy http://localhost:5006
-            tls internal
-          '';
-        };
-        "dashboard.smrq.net" = {
-          extraConfig = ''
-            reverse_proxy http://localhost:4455
-            tls internal
-          '';
-        };
-        "koito.smrq.net" = {
-          extraConfig = ''
-            reverse_proxy http://localhost:4110
-            tls internal
-          '';
-        };
-        "media.smrq.net" = {
-          extraConfig = ''
-            reverse_proxy http://localhost:8096
-            tls internal
-          '';
-        };
-        "sub.smrq.net" = {
-          extraConfig = ''
-            reverse_proxy http://localhost:4747
-            tls internal
-          '';
-        };
-      };
+        }) config.smrq-net.subdomains
+      );
     };
 
     ddns-updater = {
@@ -74,34 +43,19 @@
       "cloudflare/edit_zone_dns_token" = { };
     };
     templates = {
-      "ddns-updater-config.json" =
-        let
-          domainSettings = domain: ''
-            {
-              "provider": "cloudflare",
-              "zone_identifier": "${config.sops.placeholder."cloudflare/zone_identifier"}",
-              "domain": "${domain}",
-              "ttl": 300,
-              "token": "${config.sops.placeholder."cloudflare/edit_zone_dns_token"}",
-              "ip_version": "ipv4",
-              "ipv6_suffix": ""
-            }
-          '';
-        in
-        {
-          content = ''
-            {
-              "settings": [
-                ${domainSettings "bitwarden.smrq.net"},
-                ${domainSettings "budget.smrq.net"},
-                ${domainSettings "dashboard.smrq.net"},
-                ${domainSettings "koito.smrq.net"},
-                ${domainSettings "media.smrq.net"},
-                ${domainSettings "sub.smrq.net"}
-              ]
-            }
-          '';
+      "ddns-updater-config.json" = {
+        content = builtins.toJSON {
+          settings = map (entry: {
+            provider = "cloudflare";
+            zone_identifier = config.sops.placeholder."cloudflare/zone_identifier";
+            domain = "${entry.subdomain}.smrq.net";
+            ttl = 300;
+            token = config.sops.placeholder."cloudflare/edit_zone_dns_token";
+            ip_version = "ipv4";
+            ipv6_suffix = "";
+          }) config.smrq-net.subdomains;
         };
+      };
     };
   };
 

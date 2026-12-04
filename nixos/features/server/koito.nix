@@ -3,6 +3,13 @@
   lib,
   ...
 }: {
+  smrq-net.subdomains = [
+    {
+      subdomain = "koito";
+      port = 4110;
+    }
+  ];
+
   services.koito = {
     enable = true;
     environment = {

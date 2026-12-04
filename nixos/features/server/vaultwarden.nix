@@ -2,6 +2,13 @@
   config,
   ...
 }: {
+  smrq-net.subdomains = [
+    {
+      subdomain = "bitwarden";
+      port = 8222;
+    }
+  ];
+
   services.vaultwarden = {
     enable = true;
     backupDir = "/var/local/vaultwarden/backup";

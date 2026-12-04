@@ -78,6 +78,13 @@ in
     };
   };
 
+  smrq-net.subdomains = [
+    {
+      subdomain = "dashboard";
+      port = 4455;
+    }
+  ];
+
   services.prometheus = {
     enable = true;
     port = 3020;

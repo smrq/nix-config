@@ -6,10 +6,6 @@
   # - Authenticate with Spotify and Last.fm
   # - Change https://echo.multi-scrobbler.app to http://${server-hostname}:9078 after redirect to complete authentication
 
-  imports = [
-    ../podman.nix
-  ];
-
   virtualisation.oci-containers.containers."multi-scrobbler" = {
     image = "docker.io/foxxmd/multi-scrobbler:latest";
     autoStart = true;

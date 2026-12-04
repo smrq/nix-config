@@ -1,14 +1,15 @@
 {
+  smrq-net.subdomains = [
+    {
+      subdomain = "sub";
+      port = 4747;
+    }
+  ];
+
   # Manual config:
   # Scrobbling
   # - Server address: http://host.containers.internal:9078
   # - Token: copy from SOPS
-
-  imports = [
-    ../podman.nix
-    ../lan/manatree.nix
-  ];
-
   virtualisation.oci-containers.containers.gonic = {
     environment = {
       GONIC_LISTEN_ADDR = "0.0.0.0:4747";

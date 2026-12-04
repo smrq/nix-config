@@ -2,8 +2,11 @@
   pkgs,
   ...
 }: {
-  imports = [
-    ../lan/manatree.nix
+  smrq-net.subdomains = [
+    {
+      subdomain = "media";
+      port = 8096;
+    }
   ];
 
   environment.systemPackages = with pkgs; [

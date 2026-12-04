@@ -1,6 +1,9 @@
 {
-  imports = [
-    ../podman.nix
+  smrq-net.subdomains = [
+    {
+      subdomain = "budget";
+      port = 5006;
+    }
   ];
 
   virtualisation.oci-containers.containers.actual = {
