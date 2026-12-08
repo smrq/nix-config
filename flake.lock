@@ -120,6 +120,18 @@
         "type": "github"
       }
     },
+    "empty": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356/nixos/tests/empty-file"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356/nixos/tests/empty-file"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -226,6 +238,35 @@
         "ref": "50.1",
         "repo": "gnome-shell",
         "type": "gitlab"
+      }
+    },
+    "headscale": {
+      "inputs": {
+        "empty": "empty",
+        "flake-utils": [
+          "headscale",
+          "empty"
+        ],
+        "go": [
+          "headscale",
+          "empty"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796751775,
+        "narHash": "sha256-QhR1zS7XmPCgbvPcvi83lsrUEb/Pq8VfZne3atDRlfE=",
+        "owner": "juanfont",
+        "repo": "headscale",
+        "rev": "86fed2d94b0829bbc88f307788ba1fea097f5101",
+        "type": "github"
+      },
+      "original": {
+        "owner": "juanfont",
+        "repo": "headscale",
+        "type": "github"
       }
     },
     "home-manager": {
@@ -472,6 +513,7 @@
         "ableton-linux": "ableton-linux",
         "archon": "archon",
         "archon-lite": "archon-lite",
+        "headscale": "headscale",
         "home-manager": "home-manager",
         "musnix": "musnix",
         "nix-secrets": "nix-secrets",

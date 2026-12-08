@@ -17,6 +17,10 @@
       url = "./packages/archon-lite";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    headscale = {
+      url = "github:juanfont/headscale";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

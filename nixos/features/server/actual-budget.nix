@@ -1,15 +1,18 @@
 {
+  config,
+  ...
+}: {
   smrq-net.subdomains = [
     {
       subdomain = "budget";
-      port = 5006;
+      port = config.smrq-net.ports.actual;
     }
   ];
 
   virtualisation.oci-containers.containers.actual = {
     image = "ghcr.io/actualbudget/actual:latest";
     autoStart = true;
-    ports = [ "5006:5006" ];
+    ports = [ "${toString config.smrq-net.ports.actual}:5006" ];
     volumes = [
       "/var/lib/actual:/data"
     ];

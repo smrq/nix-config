@@ -6,13 +6,14 @@
   smrq-net.subdomains = [
     {
       subdomain = "koito";
-      port = 4110;
+      port = config.smrq-net.ports.koito;
     }
   ];
 
   services.koito = {
     enable = true;
     environment = {
+      KOITO_LISTEN_PORT = config.smrq-net.ports.koito;
       KOITO_LOG_LEVEL = "debug";
       KOITO_DEFAULT_USERNAME_FILE = "%d/koito_username";
       KOITO_DEFAULT_PASSWORD_FILE = "%d/koito_password";

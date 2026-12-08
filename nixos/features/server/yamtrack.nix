@@ -8,7 +8,7 @@
   smrq-net.subdomains = [
     {
       subdomain = "yamtrack";
-      port = 8014;
+      port = config.smrq-net.ports.yamtrack;
     }
   ];
 
@@ -34,7 +34,7 @@
     environmentFiles = [
       config.sops.secrets."yamtrack/env".path
     ];
-    ports = [ "8014:8000" ];
+    ports = [ "${toString config.smrq-net.ports.yamtrack}:8000" ];
     volumes = [
       "/var/lib/yamtrack/db:/yamtrack/db"
     ];

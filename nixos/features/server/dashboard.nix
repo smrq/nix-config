@@ -81,25 +81,25 @@ in
   smrq-net.subdomains = [
     {
       subdomain = "dashboard";
-      port = 4455;
+      port = config.smrq-net.ports.grafana;
     }
   ];
 
   services.prometheus = {
     enable = true;
-    port = 3020;
+    port = config.smrq-net.ports.prometheus;
     globalConfig = {
       scrape_interval = "15s";
     };
     exporters = {
       node = {
         enable = true;
-        port = 3021;
+        port = config.smrq-net.ports.prometheus-node;
         enabledCollectors = [ "systemd" ];
       };
       blackbox = {
         enable = true;
-        port = 3022;
+        port = config.smrq-net.ports.prometheus-blackbox;
         configFile = pkgs.writers.writeYAML "blackbox.yml" {
           modules = {
             icmp_ping = {
@@ -179,7 +179,7 @@ in
     settings = {
       server = {
         http_addr = "127.0.0.1";
-        http_port = 4455;
+        http_port = config.smrq-net.ports.grafana;
         domain = "dashboard.smrq.net";
       };
       security = {

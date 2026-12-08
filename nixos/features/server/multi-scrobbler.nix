@@ -2,6 +2,13 @@
   config,
   ...
 }: {
+  smrq-net.subdomains = [
+    {
+      subdomain = "multiscrobbler";
+      port = config.smrq-net.ports.multi-scrobbler;
+    }
+  ];
+
   # Manual config:
   # - Authenticate with Spotify and Last.fm
   # - Change https://echo.multi-scrobbler.app to http://${server-hostname}:9078 after redirect to complete authentication
@@ -9,18 +16,16 @@
   virtualisation.oci-containers.containers."multi-scrobbler" = {
     image = "docker.io/foxxmd/multi-scrobbler:latest";
     autoStart = true;
-    ports = [ "9078:9078" ];
+    ports = [ "${toString config.smrq-net.ports.multi-scrobbler}:9078" ];
     volumes = [
       "/var/lib/multi-scrobbler/config:/config"
       "${config.sops.templates."multi-scrobbler-config.json".path}:/config/config.json"
     ];
     environment = {
       TZ = config.time.timeZone;
-      BASE_URL = "http://${config.networking.hostName}.local:9078";
+      BASE_URL = "http://multiscrobbler.smrq.net:${toString config.smrq-net.ports.multi-scrobbler}";
     };
   };
-
-  networking.firewall.allowedTCPPorts = [ 9078 ];
 
   sops = {
     secrets = {

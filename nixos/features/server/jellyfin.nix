@@ -1,11 +1,12 @@
 {
+  config,
   pkgs,
   ...
 }: {
   smrq-net.subdomains = [
     {
       subdomain = "media";
-      port = 8096;
+      port = config.smrq-net.ports.jellyfin; # Configured in web UI; default 8096
     }
   ];
 

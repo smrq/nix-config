@@ -5,7 +5,7 @@
   smrq-net.subdomains = [
     {
       subdomain = "bitwarden";
-      port = 8222;
+      port = config.smrq-net.ports.vaultwarden;
     }
   ];
 
@@ -17,7 +17,7 @@
       DOMAIN = "https://bitwarden.smrq.net";
       SIGNUPS_ALLOWED = false;
       ROCKET_ADDRESS = "127.0.0.1";
-      ROCKET_PORT = 8222;
+      ROCKET_PORT = config.smrq-net.ports.vaultwarden;
       ROCKET_LOG = "critical";
     };
   };
