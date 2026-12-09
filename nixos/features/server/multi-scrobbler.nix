@@ -10,7 +10,7 @@
   ];
 
   # Manual config:
-  # - Authenticate with Spotify and Last.fm
+  # - Authenticate with Spotify
   # - Change https://echo.multi-scrobbler.app to http://${server-hostname}:9078 after redirect to complete authentication
 
   virtualisation.oci-containers.containers."multi-scrobbler" = {
@@ -31,8 +31,6 @@
     secrets = {
       "multiscrobbler/gonic/token" = { };
       "multiscrobbler/koito/api_key" = { };
-      "multiscrobbler/lastfm/api_key" = { };
-      "multiscrobbler/lastfm/secret" = { };
       "multiscrobbler/spotify/client_id" = { };
       "multiscrobbler/spotify/client_secret" = { };
     };
@@ -49,7 +47,7 @@
                 "data": {
                   "clientId": "${config.sops.placeholder."multiscrobbler/spotify/client_id"}",
                   "clientSecret": "${config.sops.placeholder."multiscrobbler/spotify/client_secret"}",
-                  "redirectUri": "https://echo.multi-scrobbler.app/callback"
+                  "redirectUri": "https://multiscrobbler.smrq.net/callback"
                 },
                 "options": {
                   "scrobbleThresholds": {
@@ -81,17 +79,6 @@
               }
             ],
             "clients": [
-              {
-                "type": "lastfm",
-                "id": "smrqLastfm",
-                "name": "smrq Last.fm",
-                "configureAs": "client",
-                "data": {
-                  "apiKey": "${config.sops.placeholder."multiscrobbler/lastfm/api_key"}",
-                  "secret": "${config.sops.placeholder."multiscrobbler/lastfm/secret"}",
-                  "redirectUri": "https://echo.multi-scrobbler.app/lastfm/callback"
-                }
-              },
               {
                 "type": "koito",
                 "id": "smrqKoito",

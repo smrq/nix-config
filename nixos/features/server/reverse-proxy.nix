@@ -15,8 +15,8 @@
         name = "${entry.subdomain}.smrq.net";
         value.extraConfig = ''
           ${if entry.public then "" else ''
-            @notTailnet not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48
-            respond @notTailnet "Forbidden" 403
+            @denied not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48 private_ranges
+            abort @denied
           ''}
           encode zstd gzip
           reverse_proxy http://localhost:${toString entry.port} {
