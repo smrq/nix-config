@@ -25,6 +25,7 @@
       grafana = 4455;
       gonic = 4747;
       actual = 5006;
+      wayvnc = 5900;
       yamtrack = 8014;
       headscale = 8085;
       headplane = 8086;

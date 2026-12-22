@@ -10,6 +10,11 @@
     ../../nixos/flavors/laptop.nix
   ];
 
+  smrq-net.ip = {
+    v4 = "100.64.0.6";
+    v6 = "fd7a:115c:a1e0::6";
+  };
+
   services.fprintd.enable = false;
 
   boot.loader = {

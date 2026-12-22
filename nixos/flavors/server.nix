@@ -1,7 +1,5 @@
 {
   imports = [
-    ../options/smrq-net.nix
-
     ../features/system/nix.nix
     ../features/system/system.nix
     ../features/system/users.nix

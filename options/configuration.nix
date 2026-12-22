@@ -1,0 +1,5 @@
+{
+  imports = [
+    ./smrq-net.nix
+  ];
+}

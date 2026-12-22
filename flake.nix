@@ -84,6 +84,7 @@
             inherit (host) arch hostname username;
           };
           modules = [
+            ./options/configuration.nix
             ./hosts/${host.hostname}/configuration.nix
             home-manager.nixosModules.home-manager
             {

@@ -10,6 +10,11 @@
     ../../nixos/flavors/desktop.nix
   ];
 
+  smrq-net.ip = {
+    v4 = "100.64.0.2";
+    v6 = "fd7a:115c:a1e0::2";
+  };
+
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;

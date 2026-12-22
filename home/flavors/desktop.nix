@@ -18,6 +18,7 @@
     ../features/sops.nix
     ../features/stylix.nix
     ../features/vscode.nix
+    ../features/wayvnc.nix
     ../features/zsh.nix
   ];
 }
