@@ -14,6 +14,7 @@
     ../features/niri.nix
     ../features/obsidian.nix
     ../features/rclone.nix
+    ../features/remote-desktop.nix
     ../features/sops.nix
     ../features/stylix.nix
     ../features/vscode.nix
