@@ -21,7 +21,6 @@
     ../features/gaming.nix
     ../features/keyring.nix
     ../features/music.nix
-    ../features/nix-ld.nix
     ../features/sops.nix
     ../features/stylix.nix
     ../features/syncthing.nix

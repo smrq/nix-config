@@ -27,7 +27,7 @@
       }
 
       nixremote() {
-        nixos-rebuild switch --sudo --flake ${config.home.homeDirectory}/git/nix-config#$1 --target-host $1.local
+        nixos-rebuild switch --sudo --flake ${config.home.homeDirectory}/git/nix-config#$1 --target-host $1.tailnet.smrq.net
       }
 
       bwunlock() {

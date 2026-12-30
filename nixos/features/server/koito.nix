@@ -33,4 +33,9 @@
       "koito/password" = { };
     };
   };
+
+  # CVE-2026-72591 can only be triggered by authenticated users
+  nixpkgs.config.permittedInsecurePackages = [
+    "koito-0.3.3"
+  ];
 }
