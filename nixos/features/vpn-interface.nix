@@ -19,12 +19,13 @@ let
       --username ${protonUsername} \
       --password-stdin \
       --countries US \
+      --port-forwarding \
       --no-save \
       --output "$CONFIG"
 
     ${pkgs.gnused}/bin/sed -i \
       -e '/^\[Interface\]/a Table = off' \
-      -e '/^DNS[[:space:]]*=/d' \
+      -e 's/^DNS[[:space:]]*=/# &/' \
       "$CONFIG"
   '';
 in
@@ -34,8 +35,16 @@ in
     inputs.protonvpn-wg-confgen.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  networking.wg-quick.interfaces.wg0.configFile =
-    "/etc/wireguard/protonvpn.conf";
+  networking.wg-quick.interfaces.wg0 = {
+    configFile = "/etc/wireguard/protonvpn.conf";
+  };
+
+  networking.interfaces.wg0.ipv4.routes = [
+    {
+      address = "10.2.0.1";
+      prefixLength = 32;
+    }
+  ];
 
   systemd.tmpfiles.rules = [
     "d /etc/wireguard 0700 root root -"
