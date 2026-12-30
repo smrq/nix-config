@@ -5,7 +5,7 @@
 }: {
   smrq-net.subdomains = [
     {
-      subdomain = "torrent";
+      subdomain = "qbittorrent";
       port = config.smrq-net.ports.qbittorrent;
     }
   ];

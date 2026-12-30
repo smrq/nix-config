@@ -18,6 +18,7 @@
     ../features/server/multi-scrobbler.nix
     ../features/server/openssh.nix
     ../features/server/qbittorrent.nix
+    ../features/server/qui.nix
     ../features/server/reverse-proxy.nix
     ../features/server/shelfmark.nix
     ../features/server/vaultwarden.nix
