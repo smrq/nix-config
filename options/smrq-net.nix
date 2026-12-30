@@ -26,7 +26,9 @@
       gonic = 4747;
       actual = 5006;
       wayvnc = 5900;
+      audiobookshelf = 8012;
       yamtrack = 8014;
+      shelfmark = 8084;
       headscale = 8085;
       headplane = 8086;
       jellyfin = 8096;

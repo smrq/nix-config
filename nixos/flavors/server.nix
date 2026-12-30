@@ -9,6 +9,7 @@
     ../features/lan/wifi.nix
 
     ../features/server/actual-budget.nix
+    ../features/server/audiobookshelf.nix
     ../features/server/dashboard.nix
     ../features/server/gonic.nix
     ../features/server/headscale.nix
@@ -17,6 +18,7 @@
     ../features/server/multi-scrobbler.nix
     ../features/server/openssh.nix
     ../features/server/reverse-proxy.nix
+    ../features/server/shelfmark.nix
     ../features/server/vaultwarden.nix
     ../features/server/vscode-server.nix
     ../features/server/yamtrack.nix
