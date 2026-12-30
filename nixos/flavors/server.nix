@@ -13,6 +13,7 @@
     ../features/server/dashboard.nix
     ../features/server/gonic.nix
     ../features/server/headscale.nix
+    ../features/server/homepage.nix
     ../features/server/jellyfin.nix
     ../features/server/koito.nix
     ../features/server/multi-scrobbler.nix
