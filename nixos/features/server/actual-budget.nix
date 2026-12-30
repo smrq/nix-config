@@ -9,6 +9,10 @@
     }
   ];
 
+  systemd.tmpfiles.rules = [
+    "d /var/lib/actual 0755 root root -"
+  ];
+
   virtualisation.oci-containers.containers.actual = {
     image = "ghcr.io/actualbudget/actual:latest";
     autoStart = true;

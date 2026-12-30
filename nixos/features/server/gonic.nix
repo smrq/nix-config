@@ -9,6 +9,10 @@
     }
   ];
 
+  systemd.tmpfiles.rules = [
+    "d /var/lib/gonic 0755 root root -"
+  ];
+
   # Manual config:
   # Scrobbling
   # - Server address: https://multiscrobbler.smrq.net
