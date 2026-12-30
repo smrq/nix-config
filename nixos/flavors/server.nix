@@ -17,6 +17,7 @@
     ../features/server/koito.nix
     ../features/server/multi-scrobbler.nix
     ../features/server/openssh.nix
+    ../features/server/qbittorrent.nix
     ../features/server/reverse-proxy.nix
     ../features/server/shelfmark.nix
     ../features/server/vaultwarden.nix
@@ -29,5 +30,6 @@
     ../features/ssh-agent.nix
     ../features/syncthing.nix
     ../features/tailscale.nix
+    ../features/vpn-interface.nix
   ];
 }

@@ -31,6 +31,7 @@
       shelfmark = 8084;
       headscale = 8085;
       headplane = 8086;
+      qbittorrent = 8090;
       jellyfin = 8096;
       vaultwarden = 8222;
       multi-scrobbler = 9078;

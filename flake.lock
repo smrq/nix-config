@@ -342,10 +342,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796845391,
-        "narHash": "sha256-2JUmxRlZY22VmEqIxRchlQTf47O2TW3v7bhm0yKs80I=",
+        "lastModified": 1798623961,
+        "narHash": "sha256-IlkoUuPnJc2tuHuLSaPAMGJ4p77oItdfUCvyA2EZRWc=",
         "ref": "refs/heads/main",
-        "rev": "234d2944bb225b2d365a179e0db6d5e609216cca",
+        "rev": "57de8af4fac27a2ed3b00d885c456948bb8ab608",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/smrq/nix-secrets.git"
@@ -535,6 +535,22 @@
         "type": "github"
       }
     },
+    "protonvpn-wg-confgen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./packages/protonvpn-wg-confgen",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/protonvpn-wg-confgen",
+        "type": "path"
+      },
+      "parent": []
+    },
     "root": {
       "inputs": {
         "ableton-linux": "ableton-linux",
@@ -549,6 +565,7 @@
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
         "opencode": "opencode",
+        "protonvpn-wg-confgen": "protonvpn-wg-confgen",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "vscode-server": "vscode-server",
