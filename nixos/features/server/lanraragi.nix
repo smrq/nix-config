@@ -18,7 +18,12 @@
   };
 
   users.groups.lanraragi-secrets = { };
-  systemd.services.lanraragi.serviceConfig.SupplementaryGroups = [ "lanraragi-secrets" ];
+  systemd.services.lanraragi.serviceConfig = {
+    SupplementaryGroups = [ "lanraragi-secrets" "manatree" ];
+    ReadWritePaths = [
+      "/mnt/faerie"
+    ];
+  };
   systemd.services.redis-lanraragi.serviceConfig.SupplementaryGroups = [ "lanraragi-secrets" ];
 
   sops = {
