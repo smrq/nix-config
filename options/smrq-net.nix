@@ -31,6 +31,7 @@
       qbittorrent = 7475;
       qui = 7476;
       audiobookshelf = 8012;
+      abs-agg = 8013;
       yamtrack = 8014;
       homepage = 8082;
       shelfmark = 8084;
