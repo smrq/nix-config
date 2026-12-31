@@ -16,6 +16,7 @@
     ../features/server/homepage.nix
     ../features/server/jellyfin.nix
     ../features/server/koito.nix
+    ../features/server/lanraragi.nix
     ../features/server/multi-scrobbler.nix
     ../features/server/openssh.nix
     ../features/server/qbittorrent.nix

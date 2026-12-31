@@ -38,6 +38,13 @@
             };
           }
           {
+            "LANraragi" = {
+              description = "Manga server";
+              href = "https://manga.smrq.net/";
+              icon = "lanraragi.png";
+            };
+          }
+          {
             "qui" = {
               description = "BitTorrent client frontend";
               href = "https://torrent.smrq.net/";

@@ -21,6 +21,8 @@
       prometheus = 3020;
       prometheus-node = 3021;
       prometheus-blackbox = 3022;
+      lanraragi = 3069;
+      lanraragi-redis = 3070;
       koito = 4110;
       grafana = 4455;
       gonic = 4747;
